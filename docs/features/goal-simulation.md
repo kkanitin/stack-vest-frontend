@@ -241,7 +241,7 @@ When the goal's currency differs from the portfolio's, the portfolio value is co
 - **Source:** `getFxRate` in `src/api/fx.ts`, `GET ${VITE_FX_API_URL}/latest?base=USD&symbols=THB` on Frankfurter (ECB reference rates, free, no key). ECB publishes once a working day, so the rate's date can be an earlier day.
 - **Once a day:** `useFxRate(from, to)` in `src/hooks/useFxRate.ts` keeps the rate in `localStorage` for the calendar day and in the query cache for 24 hours, so each browser fetches a pair once a day. The same currency is rate 1 with no request. A failure retries once, then reports an error with a way to try again.
 - **Codes:** the goal's currency is a free-text label, so it is converted only when `fxCurrencyCode` finds it among the ISO codes ECB covers (`FX_CURRENCIES`, e.g. THB, USD, EUR, JPY); anything else (e.g. "Baht") cannot be converted.
-- **Shown as** `describeFxRate`: "1 USD = 35.20 THB, 4 Nov 2026".
+- **Shown as** `describeFxRate` in `src/domain/goal/progressText.ts`: "1 USD = 35.20 THB, 4 Nov 2026".
 - **Portfolio currency:** the API has no portfolio currency yet (`Portfolio.currency` is optional and assumed; `portfolioCurrency` in `src/api/portfolios.ts`); portfolio values are USD across the app (prices and trades are in USD), so USD is assumed until the backend exposes one.
 
 ## Not yet

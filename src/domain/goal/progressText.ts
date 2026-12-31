@@ -1,4 +1,4 @@
-import { describeFxRate } from '../../api/fx';
+import type { FxRate } from '../../api/fx';
 import { fmtAmount } from '../../utils/format';
 import {
   ON_TRACK_TOLERANCE_PCT,
@@ -14,6 +14,17 @@ export const PROGRESS_STATUS_LABEL: Record<ProgressStatus, string> = {
   'on-track': 'On track',
   behind: 'Behind',
 };
+
+/** "1 USD = 35.20 THB, 4 Nov 2026"; the date is left out when unknown. */
+export function describeFxRate(fx: FxRate): string {
+  const rate = fx.rate.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const [y, m, d] = fx.date.split('-').map(Number);
+  const day = y && m && d ? new Date(y, m - 1, d) : null;
+  const when = day
+    ? `, ${day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+    : '';
+  return `1 ${fx.from} = ${rate} ${fx.to}${when}`;
+}
 
 /** An amount in the goal's currency, marked "≈" when it was converted at today's rate. */
 export function fmtProgressAmount(p: GoalProgressReady, amount: number, currency: string): string {
