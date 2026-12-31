@@ -25,7 +25,7 @@ Total Net Value, 24h Performance, **Unrealised P&L** (with percent "on cost"), *
 ### TransactionFormModal
 
 - **Buy / Sell toggle.** The side is preselected from the row action (`initialSide`), `+ Add Asset` opens it on Buy.
-- **Fields.** Date (defaults to today, `max` is today; a future date is rejected), quantity (> 0), price per share (>= 0), optional fee (>= 0) and optional note (200 characters). A live total sits above the buttons: "Total cost (fee included)" for a buy, "Net proceeds (after fee)" for a sell.
+- **Fields.** Date (defaults to today, `max` is today; a future date is rejected), quantity (> 0), price per share (>= 0), optional fee (>= 0) and optional note (up to 500 characters, `MAX_TRANSACTION_NOTE_LENGTH`). A live total sits above the buttons: "Total cost (fee included)" for a buy, "Net proceeds (after fee)" for a sell.
 - **Symbol locked** on a row Buy / Sell and whenever a ledger row is being edited (a transaction's symbol cannot change). Only `+ Add Asset` shows the search box; a symbol with no search hit can still be used as typed.
 - **Saving locks the modal.** While a save is in flight Cancel is disabled and Esc / overlay / close cannot dismiss it, so the result is always shown.
 - **Server errors appear inline** in the form, including the `409` for a sell larger than the holding (or an edit that would leave a later sell short of shares). The server's message says which sell is affected.

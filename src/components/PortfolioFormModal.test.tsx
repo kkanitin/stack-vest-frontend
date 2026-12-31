@@ -29,6 +29,12 @@ describe('PortfolioFormModal', () => {
     expect(submit).toBeEnabled();
   });
 
+  it('limits the name to 200 characters and the description to 500, like the API', () => {
+    renderModal();
+    expect(screen.getByLabelText(/portfolio name/i)).toHaveAttribute('maxlength', '200');
+    expect(screen.getByLabelText(/description/i)).toHaveAttribute('maxlength', '500');
+  });
+
   it('calls createPortfolio with the trimmed name and description on submit', async () => {
     const spy = vi
       .spyOn(portfoliosApi, 'createPortfolio')

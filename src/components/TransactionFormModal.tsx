@@ -7,6 +7,7 @@ import { fmtMoney } from '../utils/format';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { MAX_TRANSACTION_NOTE_LENGTH } from '../config';
 import './TransactionFormModal.css';
 
 export interface TransactionFormModalProps {
@@ -301,7 +302,7 @@ const TransactionForm: React.FC<FormProps> = ({ onClose, onBusyChange, portfolio
           <Input
             id="tfm-note"
             type="text"
-            maxLength={200}
+            maxLength={MAX_TRANSACTION_NOTE_LENGTH}
             placeholder="e.g. Quarterly top-up"
             value={note}
             onChange={e => setNote(e.target.value)}

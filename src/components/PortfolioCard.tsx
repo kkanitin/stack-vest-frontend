@@ -51,7 +51,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ portfolio, onEdit, onDele
     <Link to={`/dashboard/portfolios/${portfolio.id}`} className="pf-card">
       <div className="pf-card-top">
         <div className="pf-card-headings">
-          <h3 className="pf-card-name">{portfolio.name}</h3>
+          <h3 className="pf-card-name" title={portfolio.name}>{portfolio.name}</h3>
           {portfolio.description && <p className="pf-card-desc">{portfolio.description}</p>}
         </div>
         <div className="pf-card-menu" ref={menuRef}>

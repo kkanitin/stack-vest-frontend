@@ -107,6 +107,11 @@ All of this lives in `src/context/AuthContext.tsx`. `ProtectedRoute` gates the `
 | `MAX_PORTFOLIOS` | `VITE_MAX_PORTFOLIOS` | `10` |
 | `MAX_ASSETS_PER_PORTFOLIO` | `VITE_MAX_ASSETS_PER_PORTFOLIO` | `20` |
 | — (heatmap compare) | `VITE_MAX_COMPARE_ASSETS` | `5` |
+| `MAX_PORTFOLIO_NAME_LENGTH` | — (fixed) | `200` characters |
+| `MAX_PORTFOLIO_DESCRIPTION_LENGTH` | — (fixed) | `500` characters |
+| `MAX_TRANSACTION_NOTE_LENGTH` | — (fixed) | `500` characters |
+
+The goal name and currency limits (100 and 10 characters) live with the other goal rules in `src/domain/goal/inputs.ts`.
 
 `VITE_FX_API_URL` (default `https://api.frankfurter.dev/v1`) is the base URL of the FX source above; it is not a limit.
 

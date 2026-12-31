@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { createPortfolio, updatePortfolio, PortfolioLimitError } from '../api/portfolios';
 import type { Portfolio } from '../api/portfolios';
-import { MAX_PORTFOLIOS } from '../config';
+import { MAX_PORTFOLIO_DESCRIPTION_LENGTH, MAX_PORTFOLIO_NAME_LENGTH, MAX_PORTFOLIOS } from '../config';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -108,7 +108,7 @@ const PortfolioFormModal: React.FC<Props> = ({ open, onClose, portfolio }) => {
               onChange={e => setName(e.target.value)}
               aria-invalid={!!(formError && !nameValid)}
               autoFocus
-              maxLength={120}
+              maxLength={MAX_PORTFOLIO_NAME_LENGTH}
             />
             {formError && !nameValid && (
               <p className="text-sm text-[var(--error)]">Portfolio name is required.</p>
@@ -124,7 +124,7 @@ const PortfolioFormModal: React.FC<Props> = ({ open, onClose, portfolio }) => {
             rows={3}
             value={description}
             onChange={e => setDescription(e.target.value)}
-            maxLength={280}
+            maxLength={MAX_PORTFOLIO_DESCRIPTION_LENGTH}
           />
         </div>
 
