@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TransactionFormModal from './TransactionFormModal';
 import { createTransaction, updateTransaction } from '../api/transactions';
 import type { Transaction } from '../api/transactions';
@@ -50,6 +50,7 @@ describe('TransactionFormModal', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
+  afterEach(() => vi.unstubAllGlobals());
 
   it('records a buy for a symbol picked from search', async () => {
     mockedCreate.mockResolvedValue({ transaction: existing, position: null });
@@ -101,6 +102,28 @@ describe('TransactionFormModal', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'This would leave you selling 5 AAPL on 2026-03-02 when you held 3.'
     );
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('limits the note to 500 characters, like the API', () => {
+    renderModal();
+    expect(screen.getByLabelText(/note/i)).toHaveAttribute('maxlength', '500');
+  });
+
+  it('shows the API length error inline when a new transaction is refused (400)', async () => {
+    const { createTransaction: realCreate } =
+      await vi.importActual<typeof import('../api/transactions')>('../api/transactions');
+    mockedCreate.mockImplementationOnce(realCreate);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      Response.json({ code: 400, errorMessage: 'name must be at most 200 characters' }, { status: 400 })
+    ));
+    const { onClose } = renderModal({ symbol: { symbol: 'AAPL', name: 'A'.repeat(201) } });
+
+    fill(/^quantity/i, '1');
+    fill(/price per share/i, '10');
+    fireEvent.click(screen.getByRole('button', { name: 'Record Buy' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('name must be at most 200 characters');
     expect(onClose).not.toHaveBeenCalled();
   });
 

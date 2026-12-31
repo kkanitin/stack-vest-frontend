@@ -42,6 +42,12 @@ describe('PortfolioCard', () => {
     expect(screen.getByText('$142,500.00')).toBeInTheDocument();
   });
 
+  it('keeps the full name available on hover, since long names are cut on the card', () => {
+    const name = 'N'.repeat(200);
+    renderCard(makePortfolio({ name }));
+    expect(screen.getByRole('heading', { name })).toHaveAttribute('title', name);
+  });
+
   it('links to the portfolio detail route', () => {
     renderCard(makePortfolio({ id: 'abc' }));
     const link = screen.getByRole('link', { name: /Institutional Growth/i });
