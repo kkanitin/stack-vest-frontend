@@ -136,7 +136,13 @@ src/
   config.ts    # Client-side feature limits
 ```
 
-Code in `src/domain/` must not import from `components/`, `hooks/` or `pages/`; it may import types from `src/api/` and helpers from `src/utils/`. Each domain file keeps its tests next to it (`math.ts` + `math.test.ts`). A helper used by only one domain belongs in that domain; put it in `utils/` only if it has no domain meaning.
+ESLint enforces these import boundaries (`no-restricted-imports` in `eslint.config.js`, run by `npm run lint`; dynamic `import()` is not checked):
+
+- `src/domain/` must not import from `components/`, `pages/`, `hooks/` or `context/`, nor from React, React Router or TanStack packages. It may import types only from `src/api/`, and helpers from `src/utils/`.
+- `src/api/` and `src/utils/` must not import from `components/`, `pages/`, `hooks/` or `context/`.
+- `src/hooks/` must not import from `components/` or `pages/`.
+
+Each domain file keeps its tests next to it (`math.ts` + `math.test.ts`). A helper used by only one domain belongs in that domain; put it in `utils/` only if it has no domain meaning.
 
 ## Architectural constraints
 
